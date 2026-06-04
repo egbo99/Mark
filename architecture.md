@@ -46,6 +46,11 @@ graph TB
     API -->|Metrics| Monitor
     Worker -->|Metrics| Monitor
     DB -->|Metrics| Monitor
+    
+    Monitor -->|Alerts & Insights| LB
+    Logs -->|Historical Data| DB
+    Worker -->|Process Complete| Cache
+    Cache -->|Invalidate| Queue
 ```
 
 ## Components
@@ -72,7 +77,7 @@ graph TB
 - **Logging Service**: Centralized logging for all services
 - **Monitoring**: Metrics collection and system monitoring
 
-## Data Flow
+## Data Flow Cycle
 
 1. Client sends requests through the Load Balancer
 2. Load Balancer routes to API Gateway
@@ -83,3 +88,8 @@ graph TB
 7. Events are published to message queue for async processing
 8. Background workers consume and process events
 9. All operations are logged and monitored
+10. Monitoring system sends alerts and insights back to Load Balancer
+11. Logs are stored in the database for historical data
+12. Worker processes complete and update cache
+13. Cache invalidation triggers queue updates
+14. Cycle continues...
